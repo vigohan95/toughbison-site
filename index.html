@@ -114,6 +114,68 @@ footer{max-width:920px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
   <tr><th>Price</th><td>$23.10 on Amazon.com (December 2026). Sold by the brand only on Amazon.com</td></tr>
 </table>
 
+<h2 id="calculator">How many jars do I need?</h2>
+<p>Enter the size of your project. The calculator adds up the area and divides it by 14 sq ft, the most one 35 oz (1 kg) jar covers with 2 to 3 thin coats.</p>
+<form class="card" id="jarcalc" onsubmit="return false">
+  <p><label for="jc-shape">What are you sealing?</label><br>
+  <select id="jc-shape">
+    <option value="flat">Flat piece, such as a sign or board</option>
+    <option value="pot">Round pot or planter, outside only</option>
+    <option value="rock">Rock or rounded piece</option>
+    <option value="area">I already know the square feet</option>
+  </select></p>
+  <div data-for="flat">
+    <label>Length (inches) <input type="number" id="jc-l" min="0" step="any" inputmode="decimal" value="24"></label>
+    <label>Width (inches) <input type="number" id="jc-w" min="0" step="any" inputmode="decimal" value="12"></label>
+    <label>Sides to coat <select id="jc-s"><option value="1">1</option><option value="2" selected>2 (front and back)</option></select></label>
+  </div>
+  <div data-for="pot" hidden>
+    <label>Width across the top (inches) <input type="number" id="jc-t" min="0" step="any" inputmode="decimal" value="8"></label>
+    <label>Width across the bottom (inches) <input type="number" id="jc-b" min="0" step="any" inputmode="decimal" value="5"></label>
+    <label>Height (inches) <input type="number" id="jc-h" min="0" step="any" inputmode="decimal" value="7"></label>
+  </div>
+  <div data-for="rock" hidden>
+    <label>Length (inches) <input type="number" id="jc-rl" min="0" step="any" inputmode="decimal" value="4"></label>
+    <label>Width (inches) <input type="number" id="jc-rw" min="0" step="any" inputmode="decimal" value="3"></label>
+    <label>Thickness (inches) <input type="number" id="jc-rh" min="0" step="any" inputmode="decimal" value="1.5"></label>
+  </div>
+  <div data-for="area" hidden>
+    <label>Square feet per piece <input type="number" id="jc-a" min="0" step="any" inputmode="decimal" value="20"></label>
+  </div>
+  <div><label>How many pieces? <input type="number" id="jc-n" min="1" step="1" inputmode="numeric" value="1"></label></div>
+  <p id="jc-out" role="status" aria-live="polite"><noscript>The calculator needs JavaScript. Use the table below instead.</noscript></p>
+</form>
+<p>To work it out by hand, add up every side you plan to coat, divide by 14 and round up. Typical projects:</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th>Area to coat</th><th>Jars</th></tr>
+  <tr><td>12 rocks, each 4 x 3 x 1.5 in</td><td>About 2.1 sq ft</td><td>1</td></tr>
+  <tr><td>4 pots, 8 in top, 5 in bottom, 7 in high, outside only</td><td>About 4.1 sq ft</td><td>1</td></tr>
+  <tr><td>3 signs, 24 x 12 in, front and back</td><td>12 sq ft</td><td>1</td></tr>
+  <tr><td>2 cornhole boards, 48 x 24 in, tops only</td><td>16 sq ft</td><td>2</td></tr>
+</table></div>
+<p>These are estimates. Rough or porous surfaces such as bare terracotta, brick and concrete can take more, so treat the number of jars as a minimum.</p>
+<style>#jarcalc label{display:inline-block;margin:0 16px 12px 0}#jarcalc input,#jarcalc select{display:block;font:inherit;padding:7px 10px;border:1px solid #8b968f;border-radius:7px;background:#fff;color:var(--ink);max-width:100%}#jarcalc input{width:150px}#jc-out{font-size:18px;margin:6px 0 0}</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},v=function(i){return parseFloat($(i).value)},P=Math.PI;
+  function jarArea(k){
+    if(k=='flat')return v('jc-l')*v('jc-w')*v('jc-s')/144;
+    if(k=='pot'){var a=v('jc-t')/2,b=v('jc-b')/2,h=v('jc-h');return P*(a+b)*Math.sqrt((a-b)*(a-b)+h*h)/144}
+    if(k=='rock'){var x=v('jc-rl')/2,y=v('jc-rw')/2,z=v('jc-rh')/2,p=1.6075,q=function(m,n){return Math.pow(m*n,p)};return 4*P*Math.pow((q(x,y)+q(x,z)+q(y,z))/3,1/p)/144}
+    return v('jc-a');
+  }
+  function run(){
+    var k=$('jc-shape').value;
+    [].forEach.call(document.querySelectorAll('#jarcalc [data-for]'),function(d){d.hidden=d.getAttribute('data-for')!=k});
+    var ok=[].every.call(document.querySelectorAll('#jarcalc div:not([hidden]) input'),function(i){return parseFloat(i.value)>0}),n=v('jc-n'),t=jarArea(k)*n,o=$('jc-out');
+    if(!ok||!isFinite(t)||n%1){o.textContent='Enter a size above zero and a whole number of pieces.';return}
+    var j=Math.max(1,Math.ceil(t/14-1e-9)),left=j*14-t,r=Math.round(t*10)/10,s=t<0.1?'less than 0.1':(j>1&&r<=(j-1)*14?'just over ':'about ')+r;
+    o.innerHTML='<b>'+j+(j==1?' jar':' jars')+'</b> for '+s+' sq ft.'+(left<1.4?' That leaves little to spare, so consider one more if the surface is rough or porous.':'');
+  }
+  $('jarcalc').addEventListener('input',run);$('jarcalc').addEventListener('change',run);run();
+})();
+</script>
+
 <h2 id="how-to">How to use</h2>
 <ol>
   <li><b>Prepare.</b> Make sure the surface is clean and the paint is fully dry.</li>
@@ -183,7 +245,7 @@ footer{max-width:920px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 <details><summary>Does the cured coat hold up to summer heat and winter freezing?</summary><p>Yes. Once fully cured (about 48 hours in dry conditions), the coat holds up to outdoor summer heat and to winter freezing and thawing. It is still not made for surfaces kept underwater.</p></details>
 <details><summary>Can the jar freeze? How long does it keep?</summary><p>Store the jar above freezing. Do not use sealer that has frozen in the jar. Shelf life is 1 year. That applies to liquid sealer in the jar: once fully cured on a project, the dried coat holds up to freezing outdoors.</p></details>
 <details><summary>How many coats do I need, and how long between them?</summary><p>2 to 3 thin coats, 2 to 4 hours apart. It cures in about 48 hours in dry conditions; allow longer in humid weather or on damp surfaces.</p></details>
-<details><summary>How much does one jar cover?</summary><p>Up to 14 square feet per 35 oz (1 kg) jar, with 2 to 3 thin coats. For bigger projects such as outdoor wood furniture, use more jars; one jar is an easy way to try the finish on your project first.</p></details>
+<details><summary>How much does one jar cover?</summary><p>Up to 14 square feet per 35 oz (1 kg) jar, with 2 to 3 thin coats. For bigger projects such as outdoor wood furniture, use more jars; one jar is an easy way to try the finish on your project first. The <a href="#calculator">jar calculator</a> works it out from your measurements.</p></details>
 <details><summary>Is it safe around pets?</summary><p>Yes. Once cured it is non-toxic and safe around plants, pets and backyard birds. Keep pets from licking or touching it until it has cured, about 48 hours in dry conditions.</p></details>
 <details><summary>Where can I buy it, and what does it cost?</summary><p>The brand sells it only on <a href="https://www.amazon.com/dp/B0FDVK73W2">Amazon.com</a> (ASIN B0FDVK73W2), at $23.10 as of December 2026. Listings on other sites, such as eBay or import sites, are third-party resellers and their prices are not set by the brand.</p></details>
 <details><summary>Can I use it inside a bird bath, fountain or pond?</summary><p>No. It handles rain and splashes but is not made for surfaces kept underwater. It can be used on the outside and rim of concrete bird baths and fountains.</p></details>
