@@ -157,7 +157,7 @@ footer{max-width:920px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
   <tr><td>3 signs, 24 x 12 in, front and back</td><td>12 sq ft</td><td>1</td></tr>
   <tr><td>2 cornhole boards, 48 x 24 in, tops only</td><td>16 sq ft</td><td>2</td></tr>
 </table></div>
-<p>These are estimates. Rough or porous surfaces such as bare terracotta, brick and concrete can take more, so treat the number of jars as a minimum.</p>
+<p>One jar covers up to 14 sq ft with 2 to 3 thin coats, so the jar counts shown are minimum estimates.</p>
 <style>#jarcalc label{display:inline-block;margin:0 16px 12px 0}#jarcalc input,#jarcalc select{display:block;font:inherit;padding:7px 10px;border:1px solid #8b968f;border-radius:7px;background:#fff;color:var(--ink);max-width:100%}#jarcalc input{width:150px}#jc-out{font-size:18px;margin:6px 0 0}</style>
 <script>
 (function(){
@@ -173,8 +173,8 @@ footer{max-width:920px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
     [].forEach.call(document.querySelectorAll('#jarcalc [data-for]'),function(d){d.hidden=d.getAttribute('data-for')!=k});
     var ok=[].every.call(document.querySelectorAll('#jarcalc div:not([hidden]) input'),function(i){return parseFloat(i.value)>0}),n=v('jc-n'),t=jarArea(k)*n,o=$('jc-out');
     if(!ok||!isFinite(t)||n%1){o.textContent='Enter a size above zero and a whole number of pieces.';return}
-    var j=Math.max(1,Math.ceil(t/14-1e-9)),left=j*14-t,r=Math.round(t*10)/10,s=t<0.1?'less than 0.1':(j>1&&r<=(j-1)*14?'just over ':'about ')+r;
-    o.innerHTML='<b>'+j+(j==1?' jar':' jars')+'</b> for '+s+' sq ft.'+(left<j*1.4?' That leaves little to spare, so consider one more if the surface is rough or porous.':'');
+    var j=Math.max(1,Math.ceil(t/14-1e-9)),r=Math.round(t*10)/10,s=t<0.1?'less than 0.1':(j>1&&r<=(j-1)*14?'just over ':'about ')+r;
+    o.innerHTML='Area to coat: '+s+' sq ft. You need at least <b>'+j+(j==1?' jar':' jars')+'</b>.';
   }
   $('jarcalc').addEventListener('input',run);$('jarcalc').addEventListener('change',run);run();
 })();
@@ -209,11 +209,11 @@ footer{max-width:920px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
     <h3>Made for</h3>
     <ul>
       <li>Acrylic-painted rocks and stones</li>
-      <li>Terracotta and ceramic planters</li>
+      <li>Painted terracotta and ceramic planters, outside only</li>
       <li>Painted garden signs and outdoor crafts</li>
-      <li>Painted wood, outdoor wood furniture, fences and stepping stones</li>
+      <li>Painted wood, outdoor wood furniture and stepping stones</li>
       <li>Air-dry clay and polymer clay crafts</li>
-      <li>Painted cornhole boards and other game boards</li>
+      <li>Painted cornhole boards</li>
       <li>Painted glass crafts (not drinking glasses)</li>
       <li>Concrete, brick, stone, plaster and walls</li>
       <li>The outside and rim of concrete bird baths and fountains</li>
